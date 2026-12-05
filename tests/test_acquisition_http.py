@@ -121,7 +121,7 @@ def test_source_urls_reject_local_and_non_public_hosts(url):
         lambda request: httpx.Response(200, text="User-agent: *\\nAllow: /")
     ))
     try:
-        with pytest.raises(ValueError, match="Local|Non-public"):
+        with pytest.raises(ValueError, match="Local|Non-public|Ambiguous numeric"):
             client._origin(url)
     finally:
         client.close()
